@@ -215,10 +215,11 @@ export default function PrivacyPage() {
                 We use Google Analytics, and it only runs if you agree to it.
               </strong>{" "}
               Nothing is measured and no analytics cookie is written until you
-              choose “Accept” on the banner. If you decline, or simply ignore
-              it, the script is never loaded at all — we do not load it and
-              then switch it off, so no request is made to Google and your
-              visit stays entirely between you and this website.
+              choose “Accept” on the banner, or turn analytics on with the
+              control below. If you decline, or simply ignore
+              it, Google Analytics is never loaded at all — we do not load it
+              and then switch it off, so no analytics request is made to
+              Google.
             </p>
             <p>
               If you accept, Google Analytics sets two cookies on your device:
@@ -246,7 +247,10 @@ export default function PrivacyPage() {
               <strong>Our lawful basis for this is your consent</strong>, and
               you can withdraw it at any time — as easily as you gave it, using
               the control below. Withdrawing stops any further measurement
-              immediately.
+              immediately and removes the Google Analytics cookies this site
+              set. Google Analytics keeps the detailed, visitor-level data for
+              no longer than 14 months and then deletes it; after that only
+              totals with no individual visitor in them remain in our reports.
             </p>
             {marketingConfigured && (
               <>
