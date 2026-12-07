@@ -179,7 +179,7 @@ export default function CookieBanner() {
       <p className={styles.text}>
         {marketingConfigured
           ? "Our partners and we use cookies and other technologies to enhance your experience, measure performance, and tailor marketing."
-          : "We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising."}{" "}
+          : "We use cookies to measure how this site is used, only if you agree. We do not use them for advertising."}{" "}
         {/* ⚠️ `prefetch={false}`, AND IT IS A MEASUREMENT RATHER THAN A
             PREFERENCE.
 
@@ -294,9 +294,9 @@ export default function CookieBanner() {
  *
  * Turning one OFF takes effect immediately — GoogleTag and MarketingPixels
  * subscribe to the same store and unmount their scripts on the next render.
- * ⚠️ Unmounting a tag stops FURTHER events; it does not unring the bell for
- * cookies already written, which is why the copy says to clear them and
- * does not pretend otherwise. */
+ * GoogleTag also sets Google's ga-disable flag (gtag.js stays loaded until
+ * the next page load) and expires this site's own _ga cookies. The pixels'
+ * cookies are not removed, which is why the copy still says to clear those. */
 export function ConsentControl() {
   const [consent, setLocal] = useState<ConsentRecord | null>(null);
   const [ready, setReady] = useState(false);
@@ -362,9 +362,10 @@ export function ConsentControl() {
         </div>
       ))}
       <p className={styles.controlNote}>
-        Turning a category off stops further measurement immediately. It does
-        not delete cookies already stored — clear those in your browser
-        settings.
+        Turning a category off stops further measurement immediately. Turning
+        analytics off also removes this site&rsquo;s Google Analytics cookies;
+        any other cookies already stored stay until you clear them in your
+        browser settings.
       </p>
     </div>
   );
